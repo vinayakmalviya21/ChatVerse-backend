@@ -72,9 +72,10 @@ export const login = async (req, res) => {
     return res
       .status(200)
       .cookie("token", token, {
-        maxAge: 1 * 24 * 60 * 60 * 1000,
+        maxAge: 1 * 24 * 60 * 60 * 1000, // 1 day
         httpOnly: true,
-        sameSite: "strict",
+        secure: true, // required for cross-site cookies
+        sameSite: "none", // allows cookies to be sent across domains
       })
       .json({
         _id: user._id,
